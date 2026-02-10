@@ -46,3 +46,36 @@ CREATE TABLE horario_trabajador (
     hora_salida TIME,
     FOREIGN KEY (dni_trabajador) REFERENCES trabajador(dni));
 
+INSERT INTO trabajador VALUES
+(12345678S, 630621360, Samuel, Tahiche, samuel.tienda@gmail.com, 1400, Cajero),
+(23456789V, 674248260, Victor, Arrecife, victor.tienda@gmail.com, 1500, Reponedor),
+(34567890E, 640804684, Ezequiel, La Villa, ezequiel.tienda@gmail.com, 1700, Supervisor);
+
+INSERT INTO horario_trabajador VALUES
+(12345678S, '2024-05-06', '09:00', '15:00'),
+(23456789V, '2024-05-06', '15:00', '21:00'),
+(34567890E, '2024-05-06', '08:00', '16:00');
+
+INSERT INTO cliente VALUES
+(45678912A, '622334455', 'Laura Morales', 'Arrecife', laura.m@gmail.com),
+(56789123B, '633445566', 'Daniel Pérez', 'Teguise', daniel.p@gmail.com),
+(67891234C, '644556677', 'Andrea López', 'San Bartolomé', andrea.l@gmail.com);
+
+INSERT INTO proveedor VALUES
+(1, 'Moda Canarias', '928111222', 'Casual'),
+(2, 'Estilo Urbano', '928333444', 'Formal'),
+(3, 'SportWear Pro', '928555666', 'Deportiva');
+
+INSERT INTO ropaje VALUES
+(1, 'Camiseta', 'Básica', Nike, 'Blanco', 'Negro', 'M', 'Hombre', 40, 20.00, 10, 18.00, 3),
+(2, 'Pantalón', 'Vaquero', Levis, 'Azul', 'Azul oscuro', 'L', 'Hombre', 25, 45.00, 15, 38.25, 2),
+(3, 'Vestido', 'Verano', Zara, 'Rojo', 'Blanco', 'S', 'Mujer', 30, 50.00, 20, 40.00, 1);
+
+Ejemplo de ALTER: 
+ALTER TABLE cliente
+ADD edad INT;
+
+Ejemplo de UPDATE:
+UPDATE cliente
+SET edad = 22
+WHERE dni = '45678912A';
